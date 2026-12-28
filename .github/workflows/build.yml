@@ -1,0 +1,201 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.7'
+
+      - name: Create the Android project
+        run: |
+          mkdir -p app/src/main/assets app/src/main/res/drawable app/src/main/res/drawable-nodpi app/src/main/res/values app/src/main/res/mipmap-anydpi-v26 app/src/main/java/com/everestgames/manofsteel
+          game=$(ls *.html | head -n 1)
+          cp "$game" app/src/main/assets/index.html
+          cp icon.png app/src/main/res/drawable-nodpi/poster.png
+          echo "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" | base64 -d > app/app.jks
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "ManOfSteel"
+          include ":app"
+          EOF
+          cat > build.gradle <<'EOF'
+          plugins { id "com.android.application" version "8.5.2" apply false }
+          EOF
+          cat > app/build.gradle <<'EOF'
+          plugins { id "com.android.application" }
+          android {
+              namespace "com.everestgames.manofsteel"
+              compileSdk 34
+              defaultConfig {
+                  applicationId "com.everestgames.manofsteel"
+                  minSdk 26
+                  targetSdk 34
+                  versionCode Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+                  versionName "1.0"
+              }
+              signingConfigs { app { storeFile file("app.jks"); storePassword "android"; keyAlias "app"; keyPassword "android" } }
+              buildTypes { debug { signingConfig signingConfigs.app } }
+          }
+          EOF
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET"/>
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+              <application android:label="Man of Steel" android:icon="@mipmap/ic_launcher" android:hardwareAccelerated="true" android:largeHeap="true">
+                  <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="sensorLandscape"
+                      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+                      android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+          cat > app/src/main/res/values/colors.xml <<'EOF'
+          <resources><color name="icon_bg">#050A14</color></resources>
+          EOF
+          cat > app/src/main/res/drawable/icon_fg.xml <<'EOF'
+          <inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/poster" android:inset="18%"/>
+          EOF
+          cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/icon_bg"/>
+              <foreground android:drawable="@drawable/icon_fg"/>
+          </adaptive-icon>
+          EOF
+          cat > app/src/main/java/com/everestgames/manofsteel/MainActivity.java <<'EOF'
+          package com.everestgames.manofsteel;
+
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.WindowManager;
+          import android.webkit.ValueCallback;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebResourceResponse;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+              private static final String HOST = "appassets.androidplatform.net";
+              private static final int PICK = 1;
+              private WebView web;
+              private ValueCallback<Uri[]> chosen;
+
+              @Override
+              protected void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                  web = new WebView(this);
+                  WebSettings s = web.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setMediaPlaybackRequiresUserGesture(false);
+                  web.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                          Uri u = request.getUrl();
+                          if (HOST.equals(u.getHost()) && "/index.html".equals(u.getPath())) {
+                              try {
+                                  return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
+                              } catch (java.io.IOException e) {
+                                  return null;
+                              }
+                          }
+                          return null;
+                      }
+                  });
+                  // lets the profile screen open the phone's gallery
+                  web.setWebChromeClient(new WebChromeClient() {
+                      @Override
+                      public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                          if (chosen != null) chosen.onReceiveValue(null);
+                          chosen = callback;
+                          try {
+                              startActivityForResult(params.createIntent(), PICK);
+                          } catch (Exception e) {
+                              chosen = null;
+                              return false;
+                          }
+                          return true;
+                      }
+                  });
+                  setContentView(web);
+                  web.loadUrl("https://" + HOST + "/index.html");
+              }
+
+              @Override
+              protected void onActivityResult(int request, int result, Intent data) {
+                  if (request == PICK && chosen != null) {
+                      chosen.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
+                      chosen = null;
+                  }
+              }
+
+              private void fullScreen() {
+                  getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                          | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                          | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                          | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+              }
+
+              @Override
+              public void onWindowFocusChanged(boolean focus) {
+                  super.onWindowFocusChanged(focus);
+                  if (focus) fullScreen();
+              }
+
+              private void pauseGame() {
+                  web.evaluateJavascript("window.dispatchEvent(new Event('blur'))", null);
+              }
+
+              @Override
+              protected void onPause() {
+                  pauseGame();
+                  web.onPause();
+                  super.onPause();
+              }
+
+              @Override
+              protected void onResume() {
+                  super.onResume();
+                  web.onResume();
+              }
+
+              @Override
+              public void onBackPressed() {
+                  pauseGame();
+              }
+          }
+          EOF
+
+      - name: Build the APK
+        run: gradle :app:assembleDebug --no-daemon
+
+      - name: Name the APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk ManOfSteel.apk
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ManOfSteel-APK
+          path: ManOfSteel.apk
